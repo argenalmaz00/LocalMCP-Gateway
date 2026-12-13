@@ -77,6 +77,25 @@ LOCALMCP_TOKEN = "<тот-же-токен>"
 
 Убедитесь, что Python-окружение с установленным проектом доступно команде `python`. Bridge не пишет баннеры в stdout; диагностические сообщения идут в stderr.
 
+### Навык Codex
+
+В проекте лежит навык [`skills/localmcp-computer/SKILL.md`](skills/localmcp-computer/SKILL.md): он объясняет Codex, когда выбирать подключённый компьютер и как проверять результат. Чтобы установить навык для новых чатов на Windows, скопируйте каталог в профиль Codex:
+
+```powershell
+New-Item -ItemType Directory -Force "$HOME\.codex\skills\localmcp-computer" | Out-Null
+Copy-Item .\skills\localmcp-computer\SKILL.md "$HOME\.codex\skills\localmcp-computer\SKILL.md" -Force
+```
+
+Для постоянного подключения MCP Bridge добавьте в `%USERPROFILE%\.codex\config.toml`:
+
+```toml
+[mcp_servers.localmcp]
+command = "python"
+args = ["-m", "localmcp", "mcp", "--server", "ws://127.0.0.1:8765"]
+```
+
+На клиентском компьютере не требуется генерировать токен, если Gateway запущен без аутентификации. Чтобы новые чаты автоматически предпочитали этот навык для удалённых операций, добавьте в `%USERPROFILE%\.codex\AGENTS.md` правило использовать `localmcp-computer` и сначала вызывать `list_computers`.
+
 ## Инструменты MCP
 
 Реализованы `list_computers`, `get_computer_info`, `execute_command`, `start_process`, `read_process_output`, `interact_with_process`, `terminate_process`, `list_sessions`, операции `read_file`, `write_file`, `edit_block`, `list_directory`, `create_directory`, `get_file_info`, `search_files`, `get_system_info`, `list_processes`, `git_status`, `git_diff`, `git_log`.
