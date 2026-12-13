@@ -21,8 +21,8 @@ if (-not (Test-Path -LiteralPath $VenvPython)) {
 }
 
 if (-not (Test-Path -LiteralPath $VenvPython)) { throw "Could not create virtual environment at $VenvDir" }
-$PythonVersion = & $VenvPython -c 'import sys; print(f"{sys.version_info.major}.{sys.version_info.minor}")'
-if ([version]$PythonVersion -lt [version]'3.11') { throw 'Python 3.11 or newer is required.' }
+& $VenvPython -c 'import sys; raise SystemExit(sys.version_info < (3, 11))'
+if ($LASTEXITCODE -ne 0) { throw "Python 3.11 or newer is required in $VenvDir. Recreate the virtual environment with Python 3.11+." }
 
 Write-Host "Using virtual environment: $VenvDir"
 & $VenvPython -m pip install --upgrade pip

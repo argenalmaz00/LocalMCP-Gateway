@@ -1,0 +1,17 @@
+{
+  "name": "localmcp-gateway-node",
+  "version": "0.1.0",
+  "description": "Node.js stdio MCP bridge for LocalMCP-Gateway",
+  "type": "module",
+  "bin": {
+    "localmcp-node": "./src/index.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.25.2",
+    "ws": "^8.18.3",
+    "zod": "^4.6.7"
+  }
+}
