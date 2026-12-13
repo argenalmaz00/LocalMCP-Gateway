@@ -29,6 +29,9 @@ if [[ ! -x "$VENV_DIR/bin/python" ]]; then
   "$BASE_PYTHON" -m venv "$VENV_DIR"
 fi
 VENV_PYTHON="$VENV_DIR/bin/python"
+echo "Using virtual environment: $VENV_DIR"
+"$VENV_PYTHON" -m pip install --upgrade pip
+"$VENV_PYTHON" -m pip --version
 
 if (( OPTIMAL )); then
   "$VENV_PYTHON" -m pip install --prefer-binary -e "$ROOT_DIR"

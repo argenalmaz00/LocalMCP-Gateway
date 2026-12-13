@@ -24,6 +24,11 @@ if (-not (Test-Path -LiteralPath $VenvPython)) { throw "Could not create virtual
 $PythonVersion = & $VenvPython -c 'import sys; print(f"{sys.version_info.major}.{sys.version_info.minor}")'
 if ([version]$PythonVersion -lt [version]'3.11') { throw 'Python 3.11 or newer is required.' }
 
+Write-Host "Using virtual environment: $VenvDir"
+& $VenvPython -m pip install --upgrade pip
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+& $VenvPython -m pip --version
+
 if ($Optimal) { & $VenvPython -m pip install --prefer-binary -e $RootDir }
 else { & $VenvPython -m pip install -e $RootDir }
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
