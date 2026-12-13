@@ -1,0 +1,20 @@
+server:
+  host: "0.0.0.0"
+  port: 8765
+security:
+  authentication: false
+  allow_lan: true
+  require_tls: false
+  allowed_clients: []
+  # Token is optional. If used, keep it in LOCALMCP_TOKEN or a protected config file.
+  tls_cert: null
+  tls_key: null
+clients:
+  heartbeat_interval: 10
+  timeout: 60
+terminal:
+  max_sessions_per_client: 10
+  default_timeout: 60
+  max_output_size: 10485760
+logging:
+  level: INFO
