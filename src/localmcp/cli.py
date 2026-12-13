@@ -45,7 +45,7 @@ async def _gateway(args):
 
 async def _client(args):
     config_path=args.config or (str(_default_client_config()) if _default_client_config().is_file() else None)
-    cfg=_yaml(config_path); token=os.getenv("LOCALMCP_TOKEN") or cfg.get("security",{}).get("token") or ""
+    cfg=_yaml(config_path); token=args.token or os.getenv("LOCALMCP_TOKEN") or cfg.get("security",{}).get("token") or ""
     client_cfg=cfg.setdefault("client",{})
     if args.name: client_cfg["name"]=args.name
     if args.id: client_cfg["id"]=args.id
@@ -72,7 +72,7 @@ def _setup_client(args):
 def main():
     parser=argparse.ArgumentParser(prog="localmcp"); sub=parser.add_subparsers(dest="command",required=True)
     g=sub.add_parser("gateway",help="start the local gateway"); g.add_argument("--host"); g.add_argument("--port",type=int); g.add_argument("--config")
-    c=sub.add_parser("client",help="start a remote worker (config optional)"); c.add_argument("--server"); c.add_argument("--host",help="gateway IP or hostname"); c.add_argument("--port",type=int,default=8765); c.add_argument("--config"); c.add_argument("--name"); c.add_argument("--id")
+    c=sub.add_parser("client",help="start a remote worker (config optional)"); c.add_argument("--server"); c.add_argument("--host",help="gateway IP or hostname"); c.add_argument("--port",type=int,default=8765); c.add_argument("--config"); c.add_argument("--name"); c.add_argument("--id"); c.add_argument("--token",help="optional gateway token (prefer LOCALMCP_TOKEN)")
     setup=sub.add_parser("setup-client",aliases=["configure-client"],help="save gateway connection settings for future runs")
     setup.add_argument("--host",required=True,help="gateway IP or hostname"); setup.add_argument("--port",type=int,default=8765); setup.add_argument("--name"); setup.add_argument("--id"); setup.add_argument("--token"); setup.add_argument("--config",help="output YAML path (defaults to ~/.localmcp/client.yaml)")
     m=sub.add_parser("mcp",help="start MCP server on stdio"); m.add_argument("--server",default="ws://127.0.0.1:8765"); m.add_argument("--config")
